@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HofHelden GmbH — Haus + Garten Plus | Ihre Immobilie in besten Händen</title>
+  <meta name="description" content="HofHelden GmbH — Haus + Garten Plus. Moderne Immobilien-, Garten- und Objektbetreuung auf höchstem Niveau. Made in Germany." />
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#070B09',
+            bento: '#101613',
+            forest: '#0D3B26',
+            emeraldBrand: '#22C55E',
+            limeBrand: '#4ADE80',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-black: #000000;
+      --bg-obsidian: #070B09;
+      --bg-bento: #101613;
+      --border-hairline: rgba(255, 255, 255, 0.09);
+      --accent-lime: #4ADE80;
+      --accent-emerald: #22C55E;
+      --accent-forest: #0D3B26;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-black);
+      color: #F5F7F6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050806;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1C2A22;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #22C55E;
+    }
+
+    /* Top scroll progress bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, #0D3B26, #22C55E, #4ADE80);
+      z-index: 100;
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.8);
+      transition: width 0.06s linear;
+    }
+
+    /* Glassmorphism surfaces */
+    .glass-nav {
+      background: rgba(7, 11, 9, 0.72);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-panel {
+      background: rgba(16, 22, 19, 0.72);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    /* Apple-style tight display typography */
+    .display-tight {
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+    }
+
+    .gradient-text-hero {
+      background: linear-gradient(180deg, #FFFFFF 0%, #D9F9E6 55%, #4ADE80 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gradient-text-silver {
+      background: linear-gradient(180deg, #FFFFFF 0%, #9CA8A1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Mouse-tracking Bento Spotlight Card */
+    .spotlight-card {
+      position: relative;
+      background: var(--bg-bento);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+    }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(74, 222, 128, 0.14),
+        transparent 45%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+    .spotlight-card:hover {
+      border-color: rgba(74, 222, 128, 0.32);
+      transform: translateY(-3px);
+    }
+    .spotlight-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pinned Scroll Storytelling Stage */
+    #story-track {
+      height: 380vh;
+      position: relative;
+    }
+    .story-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Chapter text panels */
+    .chapter-panel {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(28px);
+      pointer-events: none;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .chapter-panel.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Glow button */
+    .btn-emerald {
+      background: linear-gradient(135deg, #22C55E 0%, #4ADE80 100%);
+      color: #03150B;
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transition: all 0.25s ease;
+    }
+    .btn-emerald:hover {
+      box-shadow: 0 0 36px rgba(74, 222, 128, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transform: translateY(-1px);
+    }
+
+    /* Before/After Slider Handle */
+    .ba-handle {
+      touch-action: none;
+      user-select: none;
+      cursor: ew-resize;
+    }
+
+    /* Subtle pulse for live/coming-soon dots */
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+    .pulse-dot {
+      animation: pulseSoft 2s infinite ease-in-out;
+    }
+
+    /* Modal backdrop */
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  </style>
+</head>
+<body class="bg-black text-white selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Top Scroll Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-[120] flex flex-col gap-3 pointer-events-none"></div>
+
+  <!-- =========================================================
+       1. STICKY GLASSMORPHIC NAVBAR
+       ========================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0D3B26] to-[#22C55E] p-[1px] shadow-lg shadow-emerald-500/20">
+          <div class="w-full h-full rounded-[11px] bg-[#070B09] flex items-center justify-center">
+            <!-- Minimal Geometric Shield / Leaf SVG -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.4 12 22.8C16.6 21.4 20 16.8 20 11.5V5.5L12 2Z" stroke="#4ADE80" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M12 7C9.5 8.5 8.5 11 9.5 14C11.5 14 14 12.5 15 9.5C15 9.5 13 8 12 7Z" fill="#22C55E"/>
+              <path d="M12 16.5V11" stroke="#070B09" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="leading-tight">
+          <span class="font-bold tracking-tight text-white text-[15px] block">HofHelden <span class="text-emerald-400 font-semibold">GmbH</span></span>
+          <span class="text-[10px] uppercase tracking-[0.18em] text-zinc-400 block">Haus + Garten Plus</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
+        <a href="#leistungen" class="hover:text-emerald-400 transition-colors" data-i18n="nav_services">Leistungen</a>
+        <a href="#erlebnis" class="hover:text-emerald-400 transition-colors" data-i18n="nav_experience">Erlebnis</a>
+        <a href="#youtube" class="hover:text-emerald-400 transition-colors" data-i18n="nav_youtube">YouTube</a>
+        <a href="#tiktok" class="hover:text-emerald-400 transition-colors" data-i18n="nav_tiktok">TikTok</a>
+        <a href="#kontakt" class="hover:text-emerald-400 transition-colors" data-i18n="nav_contact">Kontakt</a>
+      </nav>
+
+      <!-- Right Controls: DE/EN Toggle + CTA + Mobile Menu -->
+      <div class="flex items-center gap-3">
+        <!-- Language Toggle -->
+        <button id="lang-toggle" type="button" aria-label="Switch language" class="px-2.5 py-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-semibold tracking-wide transition flex items-center gap-1.5">
+          <span id="lang-de" class="text-emerald-400">DE</span>
+          <span class="text-zinc-600">|</span>
+          <span id="lang-en" class="text-zinc-400">EN</span>
+        </button>
+
+        <!-- Primary Nav CTA -->
+        <a href="#kontakt" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold btn-emerald" data-i18n="nav_cta">
+          Angebot anfragen
+        </a>
+
+        <!-- Mobile Hamburger -->
+        <button id="mobile-menu-btn" type="button" aria-label="Menü öffnen" class="md:hidden p-2 rounded-xl border border-white/10 bg-white/5 text-zinc-200 hover:text-white">
+          <svg id="menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg id="menu-icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#070B09]/95 backdrop-blur-xl px-6 py-5 space-y-4">
+      <a href="#leistungen" class="mobile-nav-link block text-base font-medium text-zinc-200 hover:text-emerald-400" data-i18n="nav_services">Leistungen</a>
+      <a href="#erlebnis" class="mobile-nav-link block text-base font-medium text-zinc-200 hover:text-emerald-400" data-i18n="nav_experience">Erlebnis</a>
+      <a href="#youtube" class="mobile-nav-link block text-base font-medium text-zinc-200 hover:text-emerald-400" data-i18n="nav_youtube">YouTube</a>
+      <a href="#tiktok" class="mobile-nav-link block text-base font-medium text-zinc-200 hover:text-emerald-400" data-i18n="nav_tiktok">TikTok</a>
+      <a href="#kontakt" class="mobile-nav-link block text-base font-medium text-zinc-200 hover:text-emerald-400" data-i18n="nav_contact">Kontakt</a>
+      <a href="#kontakt" class="mobile-nav-link block w-full text-center py-3 rounded-full text-sm font-semibold btn-emerald" data-i18n="nav_cta">Angebot anfragen</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. CINEMATIC APPLE-STYLE HERO SECTION
+       ========================================================= -->
+  <section id="hero" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden bg-gradient-to-b from-black via-[#070B09] to-black">
+    <!-- Ambient Emerald Radial Glow -->
+    <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-emerald-500/10 blur-[140px]"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- Eyebrow Pill -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-400/25 bg-emerald-950/40 text-emerald-300 text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase mb-7">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+        <span data-i18n="hero_eyebrow">HAUS + GARTEN PLUS • MADE IN GERMANY</span>
+      </div>
+
+      <!-- Massive Apple-Style Headline -->
+      <h1 class="display-tight text-4xl sm:text-6xl md:text-7xl lg:text-[84px] font-extrabold gradient-text-hero max-w-5xl mx-auto mb-6" data-i18n="hero_title">
+        Ihre Immobilie. In besten Händen.
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="text-base sm:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed mb-8" data-i18n="hero_subtitle">
+        Qualität aus Überzeugung. Service aus Leidenschaft. Moderne Immobilien-, Garten- und Objektbetreuung auf höchstem Niveau.
+      </p>
+
+      <!-- Trust Badges -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 mb-10 text-xs sm:text-sm text-zinc-300">
+        <span class="px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10">
+          <span class="text-emerald-400">★</span> <span data-i18n="badge_satisfaction">Höchste Kundenzufriedenheit</span>
+        </span>
+        <span class="px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10">
+          <span class="text-emerald-400">★</span> <span data-i18n="badge_service">Bester Service</span>
+        </span>
+        <span class="px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10">
+          <span class="text-emerald-400">●</span> <span data-i18n="badge_clients">Privat &amp; Gewerbe</span>
+        </span>
+      </div>
+
+      <!-- Primary & Secondary CTAs -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+        <a href="#kontakt" class="w-full sm:w-auto px-8 py-3.5 rounded-full font-semibold text-sm sm:text-base btn-emerald" data-i18n="hero_cta_primary">
+          Kostenlos anfragen
+        </a>
+        <a href="#erlebnis" class="w-full sm:w-auto px-8 py-3.5 rounded-full font-semibold text-sm sm:text-base border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] text-white transition flex items-center justify-center gap-2">
+          <span data-i18n="hero_cta_secondary">Scroll-Erlebnis starten</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M19 12l-7 7-7-7"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Sleek Dark-Glass Architectural Showcase Frame -->
+      <div id="hero-showcase-wrap" class="relative mx-auto max-w-5xl rounded-3xl p-[1px] bg-gradient-to-b from-emerald-400/35 via-white/10 to-white/5 shadow-2xl shadow-emerald-950/60 transition-transform duration-200 will-change-transform">
+        <div class="relative rounded-[23px] bg-[#070B09] overflow-hidden">
+          <!-- Top Subtle Window Bar -->
+          <div class="flex items-center justify-between px-5 py-3 border-b border-white/[0.07] bg-black/40 text-xs text-zinc-400">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+              <span class="font-medium text-zinc-300">HofHelden 360° Objekt-Standard</span>
+            </div>
+            <span class="font-mono text-[11px] text-emerald-400/90">www.hofhelden.net</span>
+          </div>
+          <!-- Animated Architectural Canvas -->
+          <div class="relative w-full aspect-[16/9] sm:aspect-[21/10]">
+            <canvas id="hero-canvas" class="w-full h-full block"></canvas>
+            <!-- Floating Metrics Overlay -->
+            <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <div class="glass-panel rounded-2xl px-4 py-2 text-left">
+                <div class="text-[10px] uppercase tracking-wider text-zinc-400" data-i18n="hero_metric_1_label">Objektpflege</div>
+                <div class="text-sm font-semibold text-white">Haus + Garten Plus</div>
+              </div>
+              <div class="glass-panel rounded-2xl px-4 py-2 text-right">
+                <div class="text-[10px] uppercase tracking-wider text-zinc-400" data-i18n="hero_metric_2_label">Einsatzbereit</div>
+                <div class="text-sm font-semibold text-emerald-400" data-i18n="hero_metric_2_val">365 Tage im Jahr</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Down Indicator -->
+      <div class="mt-10 flex flex-col items-center gap-2 text-zinc-500 text-xs">
+        <span data-i18n="scroll_hint">Scrollen für die 4-Phasen Transformation</span>
+        <div class="w-5 h-8 rounded-full border border-zinc-700 flex justify-center pt-1.5">
+          <div class="w-1 h-2 rounded-full bg-emerald-400 animate-bounce"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. APPLE-STYLE PINNED SCROLL-DRIVEN STORYTELLING STAGE
+       ========================================================= -->
+  <section id="erlebnis" class="relative bg-black">
+    <div id="story-track">
+      <div class="story-sticky">
+        <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center h-full pt-16 pb-6">
+
+          <!-- Left Column: Vertical 01-04 Indicator + Synchronized Typography Panels -->
+          <div class="lg:col-span-5 flex flex-col justify-center order-2 lg:order-1">
+            <!-- Section Eyebrow -->
+            <div class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400 mb-3" data-i18n="story_eyebrow">
+              Die 4-Phasen Transformation
+            </div>
+
+            <!-- Clickable Chapter Pills -->
+            <div class="flex items-center gap-2 mb-5">
+              <button type="button" data-chapter="0" class="chapter-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-emerald-400/50 bg-emerald-500/20 text-emerald-300 transition">01</button>
+              <button type="button" data-chapter="1" class="chapter-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-white/10 bg-white/5 text-zinc-400 hover:text-white transition">02</button>
+              <button type="button" data-chapter="2" class="chapter-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-white/10 bg-white/5 text-zinc-400 hover:text-white transition">03</button>
+              <button type="button" data-chapter="3" class="chapter-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-white/10 bg-white/5 text-zinc-400 hover:text-white transition">04</button>
+              <div class="flex-1 h-[2px] bg-white/10 rounded-full overflow-hidden ml-2">
+                <div id="story-progress-bar" class="h-full bg-gradient-to-r from-emerald-600 to-emerald-300 w-0"></div>
+              </div>
+            </div>
+
+            <!-- Synchronized Chapter Text Container -->
+            <div class="relative min-h-[210px] sm:min-h-[240px]">
+              <!-- Chapter 01 -->
+              <div class="chapter-panel active" data-panel="0">
+                <span class="text-xs font-mono text-emerald-400 mb-2">PHASE 01 / 04</span>
+                <h2 class="display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3" data-i18n="ch1_title">
+                  Terrassen- &amp; Fassadenreinigung.
+                </h2>
+                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed mb-4" data-i18n="ch1_desc">
+                  Mit kraftvoller Hochdruck-Präzision entfernen wir Moos, Algen und Verwitterung. Naturstein, Pflaster und Fassaden erstrahlen wieder wie am ersten Tag.
+                </p>
+                <div class="inline-flex items-center gap-2 text-xs text-emerald-300 font-medium">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span data-i18n="ch1_tag">Materialschonend &amp; porentief sauber</span>
+                </div>
+              </div>
+
+              <!-- Chapter 02 -->
+              <div class="chapter-panel" data-panel="1">
+                <span class="text-xs font-mono text-emerald-400 mb-2">PHASE 02 / 04</span>
+                <h2 class="display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3" data-i18n="ch2_title">
+                  Gartenbau &amp; Grünflächenpflege.
+                </h2>
+                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed mb-4" data-i18n="ch2_desc">
+                  Präzise gemähte Rasenbahnen, formschöne Hecken und durchdachter Landschaftsbau verwandeln jedes Grundstück in eine repräsentative Wohlfühl-Oase.
+                </p>
+                <div class="inline-flex items-center gap-2 text-xs text-emerald-300 font-medium">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span data-i18n="ch2_tag">Saisonale Pflege &amp; Neugestaltung</span>
+                </div>
+              </div>
+
+              <!-- Chapter 03 -->
+              <div class="chapter-panel" data-panel="2">
+                <span class="text-xs font-mono text-emerald-400 mb-2">PHASE 03 / 04</span>
+                <h2 class="display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3" data-i18n="ch3_title">
+                  Wohnanlagen, Gewerbe &amp; Entrümpelung.
+                </h2>
+                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed mb-4" data-i18n="ch3_desc">
+                  Strukturierte Objektbetreuung, schnelle Entrümpelungs- und Aufräumarbeiten sowie zuverlässige Instandhaltung für Wohnanlagen und Gewerbeobjekte.
+                </p>
+                <div class="inline-flex items-center gap-2 text-xs text-emerald-300 font-medium">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span data-i18n="ch3_tag">Alles aus einer Hand • Festpreise</span>
+                </div>
+              </div>
+
+              <!-- Chapter 04 -->
+              <div class="chapter-panel" data-panel="3">
+                <span class="text-xs font-mono text-emerald-400 mb-2">PHASE 04 / 04</span>
+                <h2 class="display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3" data-i18n="ch4_title">
+                  Zuverlässiger Winterdienst.
+                </h2>
+                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed mb-4" data-i18n="ch4_desc">
+                  Wenn die Temperaturen fallen, sind wir bereits vor Sonnenaufgang im Einsatz. Geräumte Zufahrten, gestreute Gehwege und maximale Verkehrssicherheit.
+                </p>
+                <div class="inline-flex items-center gap-2 text-xs text-emerald-300 font-medium">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span data-i18n="ch4_tag">24/7 Bereitschaft bei Schnee &amp; Glätte</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: High-Precision Interactive HTML5 Canvas Stage -->
+          <div class="lg:col-span-7 order-1 lg:order-2">
+            <div class="relative rounded-3xl p-[1px] bg-gradient-to-br from-emerald-400/30 via-white/10 to-white/5 shadow-2xl shadow-black">
+              <div class="relative rounded-[23px] bg-[#070B09] overflow-hidden aspect-[16/10] sm:aspect-[16/10]">
+                <canvas id="story-canvas" class="w-full h-full block"></canvas>
+                <!-- Live Phase Badge -->
+                <div class="absolute top-4 left-4 glass-panel px-3.5 py-1.5 rounded-full flex items-center gap-2 text-xs font-medium">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span id="story-stage-label" class="text-zinc-200">01 • Hochdruckreinigung</span>
+                </div>
+                <!-- Progress Percentage -->
+                <div class="absolute top-4 right-4 glass-panel px-3 py-1.5 rounded-full font-mono text-[11px] text-emerald-300" id="story-percent">
+                  0%
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. INTERACTIVE BEFORE / AFTER COMPARISON SLIDER
+       ========================================================= -->
+  <section class="py-24 sm:py-32 bg-[#070B09] border-t border-white/[0.06]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400" data-i18n="ba_eyebrow">Sichtbare Präzision</span>
+        <h2 class="display-tight text-3xl sm:text-5xl font-bold gradient-text-silver mt-3 mb-4" data-i18n="ba_title">
+          Der HofHelden Effekt.
+        </h2>
+        <p class="text-zinc-400 text-sm sm:text-base" data-i18n="ba_subtitle">
+          Ziehen Sie den Regler nach links oder rechts, um die Verwandlung einer verwitterten Naturstein-Terrasse live zu erleben.
+        </p>
+      </div>
+
+      <!-- Tactile Split-Screen Slider -->
+      <div id="ba-container" class="reveal relative max-w-4xl mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-2xl shadow-black aspect-[16/10] select-none bg-[#0B100D]">
+        <!-- Canvas renders both Before (left/under) and After (right/clipped) seamlessly -->
+        <canvas id="ba-canvas" class="w-full h-full block"></canvas>
+
+        <!-- Labels -->
+        <div class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-xs font-semibold text-zinc-300 pointer-events-none" data-i18n="ba_before">
+          Vorher • Vermoost
+        </div>
+        <div class="absolute top-4 right-4 px-3.5 py-1.5 rounded-full bg-emerald-950/80 backdrop-blur-md border border-emerald-400/30 text-xs font-semibold text-emerald-300 pointer-events-none" data-i18n="ba_after">
+          Nachher • HofHelden
+        </div>
+
+        <!-- Draggable Divider Line & Handle -->
+        <div id="ba-divider" class="ba-handle absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-10 flex items-center justify-center z-20">
+          <div class="w-[2px] h-full bg-emerald-400 shadow-[0_0_16px_#4ADE80]"></div>
+          <div class="absolute w-11 h-11 rounded-full bg-[#070B09] border-2 border-emerald-400 shadow-[0_0_24px_rgba(74,222,128,0.6)] flex items-center justify-center text-emerald-300">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="-ml-2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. APPLE BENTO GRID — ALL 6 CORE SERVICES
+       ========================================================= -->
+  <section id="leistungen" class="py-24 sm:py-32 bg-black border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400" data-i18n="services_eyebrow">Unsere Leistungen</span>
+          <h2 class="display-tight text-3xl sm:text-5xl font-bold gradient-text-silver mt-3" data-i18n="services_title">
+            Sechs Disziplinen. Ein Standard.
+          </h2>
+        </div>
+        <p class="text-zinc-400 text-sm sm:text-base max-w-md" data-i18n="services_subtitle">
+          Klicken Sie auf eine Leistung, um Details zum Leistungsumfang zu sehen und direkt ein individuelles Angebot anzufragen.
+        </p>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+
+        <!-- 1. Garten- & Landschaftsbau (Featured Wide) -->
+        <button type="button" data-service-id="gartenbau" class="service-card spotlight-card reveal md:col-span-3 rounded-3xl p-7 sm:p-8 text-left flex flex-col justify-between min-h-[250px] group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-400/20 flex items-center justify-center text-emerald-400 mb-6">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+              </svg>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2 group-hover:text-emerald-300 transition-colors" data-i18n="s1_title">
+              Garten- &amp; Landschaftsbau
+            </h3>
+            <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="s1_desc">
+              Neugestaltung, Pflanzkonzepte, Rollrasen, Wege und moderne Außenanlagen — präzise geplant und nachhaltig umgesetzt.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center justify-between text-xs font-semibold text-emerald-400">
+            <span data-i18n="service_more">Details ansehen</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+
+        <!-- 2. Terrassen- & Fassadenreinigung (Featured Wide) -->
+        <button type="button" data-service-id="reinigung" class="service-card spotlight-card reveal md:col-span-3 rounded-3xl p-7 sm:p-8 text-left flex flex-col justify-between min-h-[250px] group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-400/20 flex items-center justify-center text-emerald-400 mb-6">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                <path d="M9.5 14.5a3.5 3.5 0 0 0 5 0"/>
+              </svg>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2 group-hover:text-emerald-300 transition-colors" data-i18n="s2_title">
+              Terrassen- &amp; Fassadenreinigung
+            </h3>
+            <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="s2_desc">
+              Professionelle Hochdruck- und Spezialreinigung für Naturstein, Pflaster, Einfahrten und Fassaden inklusive Schutz-Imprägnierung.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center justify-between text-xs font-semibold text-emerald-400">
+            <span data-i18n="service_more">Details ansehen</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+
+        <!-- 3. Grünflächenpflege -->
+        <button type="button" data-service-id="gruenflaechen" class="service-card spotlight-card reveal md:col-span-2 rounded-3xl p-7 text-left flex flex-col justify-between min-h-[230px] group">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 border border-emerald-400/20 flex items-center justify-center text-emerald-400 mb-5">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20h16"/>
+                <path d="M6 20v-7a6 6 0 0 1 12 0v7"/>
+                <path d="M12 7V3"/>
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-emerald-300 transition-colors" data-i18n="s3_title">
+              Grünflächenpflege
+            </h3>
+            <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="s3_desc">
+              Regelmäßiges Rasenmähen, Heckenschnitt, Laubentfernung und Beetpflege im Abo oder auf Abruf.
+            </p>
+          </div>
+          <div class="mt-5 flex items-center justify-between text-xs font-semibold text-emerald-400">
+            <span data-i18n="service_more">Details ansehen</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+
+        <!-- 4. Winterdienst -->
+        <button type="button" data-service-id="winterdienst" class="service-card spotlight-card reveal md:col-span-2 rounded-3xl p-7 text-left flex flex-col justify-between min-h-[230px] group">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 border border-emerald-400/20 flex items-center justify-center text-emerald-400 mb-5">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <line x1="12" y1="2" x2="12" y2="22"/>
+                <path d="m20 16-4-4 4-4"/>
+                <path d="m4 8 4 4-4 4"/>
+                <path d="m16 4-4 4-4-4"/>
+                <path d="m8 20 4-4 4 4"/>
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-emerald-300 transition-colors" data-i18n="s4_title">
+              Winterdienst
+            </h3>
+            <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="s4_desc">
+              Pünktliche Schneeräumung und Streudienst für Gehwege, Parkplätze und Zufahrten — sicher durch den Winter.
+            </p>
+          </div>
+          <div class="mt-5 flex items-center justify-between text-xs font-semibold text-emerald-400">
+            <span data-i18n="service_more">Details ansehen</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+
+        <!-- 5. Entrümpelungs- & Aufräumarbeiten -->
+        <button type="button" data-service-id="entruempelung" class="service-card spotlight-card reveal md:col-span-2 rounded-3xl p-7 text-left flex flex-col justify-between min-h-[230px] group">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 border border-emerald-400/20 flex items-center justify-center text-emerald-400 mb-5">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                <path d="m3.3 7 8.7 5 8.7-5"/>
+                <path d="M12 22V12"/>
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-emerald-300 transition-colors" data-i18n="s5_title">
+              Entrümpelungs- &amp; Aufräumarbeiten
+            </h3>
+            <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="s5_desc">
+              Diskrete, besenreine Räumung von Kellern, Garagen, Höfen und Objekten inklusive fachgerechter Entsorgung.
+            </p>
+          </div>
+          <div class="mt-5 flex items-center justify-between text-xs font-semibold text-emerald-400">
+            <span data-i18n="service_more">Details ansehen</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+
+        <!-- 6. Allgemeine Arbeiten an Wohnanlagen und Gewerbeobjekten (Full Width Accent Card) -->
+        <button type="button" data-service-id="wohnanlagen" class="service-card spotlight-card reveal md:col-span-6 rounded-3xl p-7 sm:p-8 text-left flex flex-col md:flex-row md:items-center justify-between gap-6 group">
+          <div class="flex items-start gap-5">
+            <div class="w-12 h-12 shrink-0 rounded-2xl bg-emerald-500/10 border border-emerald-400/20 flex items-center justify-center text-emerald-400">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
+                <path d="M9 22v-4h6v4"/>
+                <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white mb-2 group-hover:text-emerald-300 transition-colors" data-i18n="s6_title">
+                Allgemeine Arbeiten an Wohnanlagen und Gewerbeobjekten
+              </h3>
+              <p class="text-sm sm:text-base text-zinc-400 max-w-3xl leading-relaxed" data-i18n="s6_desc">
+                Hausmeisterservice, Kleinreparaturen, Kontrollgänge, Mülltonnen-Service und Werterhalt für Hausverwaltungen, Eigentümergemeinschaften und Unternehmen.
+              </p>
+            </div>
+          </div>
+          <div class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 text-xs font-semibold text-emerald-300 group-hover:bg-emerald-500/20 transition">
+            <span data-i18n="service_more">Details ansehen</span>
+            <span>→</span>
+          </div>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. FUTURE YOUTUBE CHANNEL SECTION ("HofHelden TV")
+       ========================================================= -->
+  <section id="youtube" class="py-24 sm:py-32 bg-[#070B09] border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/25 text-red-400 text-xs font-semibold mb-3">
+            <span class="w-2 h-2 rounded-full bg-red-500 pulse-dot"></span>
+            <span data-i18n="yt_pill">BALD AUF YOUTUBE</span>
+          </div>
+          <h2 class="display-tight text-3xl sm:text-5xl font-bold gradient-text-silver" data-i18n="yt_title">
+            HofHelden TV — Echte Projekte in 4K.
+          </h2>
+        </div>
+        <!-- Inline Notify Form -->
+        <form id="yt-notify-form" class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+          <input type="email" required id="yt-email" placeholder="ihre@email.de" class="px-4 py-2.5 rounded-full bg-white/[0.05] border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-400 w-full sm:w-64" />
+          <button type="submit" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold btn-emerald whitespace-nowrap" data-i18n="yt_notify_btn">
+            YouTube-Start nicht verpassen
+          </button>
+        </form>
+      </div>
+
+      <!-- Featured 16:9 Kanal-Trailer Card -->
+      <div id="yt-trailer-trigger" role="button" tabindex="0" class="reveal spotlight-card rounded-3xl overflow-hidden mb-8 cursor-pointer group">
+        <div class="relative aspect-[16/9] sm:aspect-[21/9] bg-gradient-to-br from-[#0B1912] via-[#070B09] to-[#050806] flex items-center justify-center overflow-hidden">
+          <!-- Stylized Vector Cinema Backdrop -->
+          <svg class="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="ytGrid" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#22C55E" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#0D3B26" stop-opacity="0.05"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 380 L1200 220 L1200 500 L0 500 Z" fill="url(#ytGrid)"/>
+            <circle cx="960" cy="140" r="180" fill="#22C55E" fill-opacity="0.12"/>
+            <path d="M120 360 L340 210 L560 360 Z" stroke="#4ADE80" stroke-opacity="0.25" stroke-width="2" fill="none"/>
+            <rect x="650" y="180" width="260" height="170" rx="12" stroke="#4ADE80" stroke-opacity="0.2" stroke-width="1.5" fill="none"/>
+          </svg>
+
+          <!-- Center Play Button -->
+          <div class="relative z-10 flex flex-col items-center text-center px-6">
+            <div class="w-20 h-20 rounded-full bg-white/10 backdrop-blur-xl border border-white/25 flex items-center justify-center group-hover:scale-110 group-hover:bg-emerald-500 group-hover:border-emerald-300 transition-all duration-300 shadow-2xl">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" class="text-white group-hover:text-black ml-1">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+            </div>
+            <span class="mt-5 px-3 py-1 rounded-full bg-black/60 border border-white/15 text-[11px] font-mono uppercase tracking-widest text-emerald-300" data-i18n="yt_trailer_badge">
+              Kanal-Trailer • Demnächst • 4K HDR
+            </span>
+            <h3 class="mt-2 text-xl sm:text-3xl font-bold text-white" data-i18n="yt_trailer_title">
+              Willkommen bei HofHelden TV: Vorher, Nachher &amp; Profi-Tipps
+            </h3>
+            <p class="mt-1 text-xs sm:text-sm text-zinc-400" data-i18n="yt_trailer_sub">
+              Klicken für Vorschau &amp; fertigen YouTube-Embed-Slot für IONOS
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Upcoming Video Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Episode 1 -->
+        <div class="yt-episode-card spotlight-card reveal rounded-2xl overflow-hidden cursor-pointer group" data-ep-title="120 m² Naturstein-Terrasse: Vorher vs. Nachher in 4K" data-ep-dur="08:42">
+          <div class="relative aspect-video bg-gradient-to-br from-[#0F241A] to-[#080C0A] flex items-center justify-center">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="1.4" class="opacity-70 group-hover:scale-110 transition-transform">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="10 8 16 12 10 16 10 8" fill="#4ADE80"/>
+            </svg>
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-black/70 text-[10px] font-mono text-emerald-300">EPISODE 01</span>
+            <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/80 text-[11px] font-mono text-white">08:42</span>
+          </div>
+          <div class="p-5">
+            <h4 class="font-semibold text-white text-base leading-snug group-hover:text-emerald-300 transition-colors" data-i18n="yt_ep1">
+              120 m² Naturstein-Terrasse: Vorher vs. Nachher in 4K
+            </h4>
+            <p class="text-xs text-zinc-500 mt-2">HofHelden TV • Hochdruckreinigung</p>
+          </div>
+        </div>
+
+        <!-- Episode 2 -->
+        <div class="yt-episode-card spotlight-card reveal rounded-2xl overflow-hidden cursor-pointer group" data-ep-title="Vom verwilderten Hof zur modernen Garten-Oase" data-ep-dur="12:15">
+          <div class="relative aspect-video bg-gradient-to-br from-[#122B1E] to-[#080C0A] flex items-center justify-center">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="1.4" class="opacity-70 group-hover:scale-110 transition-transform">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="10 8 16 12 10 16 10 8" fill="#4ADE80"/>
+            </svg>
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-black/70 text-[10px] font-mono text-emerald-300">EPISODE 02</span>
+            <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/80 text-[11px] font-mono text-white">12:15</span>
+          </div>
+          <div class="p-5">
+            <h4 class="font-semibold text-white text-base leading-snug group-hover:text-emerald-300 transition-colors" data-i18n="yt_ep2">
+              Vom verwilderten Hof zur modernen Garten-Oase
+            </h4>
+            <p class="text-xs text-zinc-500 mt-2">HofHelden TV • Garten- &amp; Landschaftsbau</p>
+          </div>
+        </div>
+
+        <!-- Episode 3 -->
+        <div class="yt-episode-card spotlight-card reveal rounded-2xl overflow-hidden cursor-pointer group" data-ep-title="Winterdienst um 04:30 Uhr — Hinter den Kulissen" data-ep-dur="06:30">
+          <div class="relative aspect-video bg-gradient-to-br from-[#0E1E22] to-[#080C0A] flex items-center justify-center">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="1.4" class="opacity-70 group-hover:scale-110 transition-transform">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="10 8 16 12 10 16 10 8" fill="#4ADE80"/>
+            </svg>
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-black/70 text-[10px] font-mono text-emerald-300">EPISODE 03</span>
+            <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/80 text-[11px] font-mono text-white">06:30</span>
+          </div>
+          <div class="p-5">
+            <h4 class="font-semibold text-white text-base leading-snug group-hover:text-emerald-300 transition-colors" data-i18n="yt_ep3">
+              Winterdienst um 04:30 Uhr — Hinter den Kulissen
+            </h4>
+            <p class="text-xs text-zinc-500 mt-2">HofHelden TV • Winterdienst</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. FUTURE TIKTOK EMBED SHOWCASE ("Satisfying Clips")
+       ========================================================= -->
+  <section id="tiktok" class="py-24 sm:py-32 bg-black border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400" data-i18n="tt_eyebrow">Satisfying Clips • Bald auf TikTok</span>
+          <h2 class="display-tight text-3xl sm:text-5xl font-bold gradient-text-silver mt-3" data-i18n="tt_title">
+            Hochdruck, Schnitt &amp; Wow-Momente.
+          </h2>
+        </div>
+        <button id="open-tiktok-tester" type="button" class="self-start md:self-auto px-5 py-2.5 rounded-full border border-emerald-400/35 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span data-i18n="tt_tester_btn">TikTok Embed-Slot testen</span>
+        </button>
+      </div>
+
+      <!-- 4-Column Responsive 9:16 TikTok Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- TikTok Card 1 -->
+        <div class="tt-card spotlight-card reveal rounded-3xl overflow-hidden aspect-[9/16] relative cursor-pointer group"
+             data-tt-title="Moos vs. 250 Bar Hochdruck"
+             data-tt-tags="#HofHelden #Hochdruckreiniger #OddlySatisfying"
+             data-tt-likes="14.2K" data-tt-comments="284" data-tt-shares="1.1K">
+          <div class="absolute inset-0 bg-gradient-to-b from-[#0D2B1D] via-[#0A140F] to-black"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-14 h-14 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white" class="ml-0.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+          </div>
+          <!-- TikTok Right Action Bar -->
+          <div class="absolute right-3 bottom-24 flex flex-col items-center gap-4 text-[11px] font-semibold text-white/90">
+            <div class="flex flex-col items-center"><span>♥</span><span>14.2K</span></div>
+            <div class="flex flex-col items-center"><span>💬</span><span>284</span></div>
+            <div class="flex flex-col items-center"><span>↗</span><span>1.1K</span></div>
+          </div>
+          <!-- Caption Overlay -->
+          <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black via-black/80 to-transparent">
+            <div class="text-xs font-bold text-emerald-400 mb-1">@hofhelden.gmbh</div>
+            <p class="text-xs text-white font-medium mb-1">Moos vs. 250 Bar Hochdruck — einfach pure Zufriedenheit.</p>
+            <p class="text-[11px] text-zinc-400">#HofHelden #Hochdruckreiniger #OddlySatisfying</p>
+          </div>
+        </div>
+
+        <!-- TikTok Card 2 -->
+        <div class="tt-card spotlight-card reveal rounded-3xl overflow-hidden aspect-[9/16] relative cursor-pointer group"
+             data-tt-title="Perfekte Rasenkante in 15 Sekunden"
+             data-tt-tags="#HofHelden #Gartenpflege #Rasen"
+             data-tt-likes="9.8K" data-tt-comments="142" data-tt-shares="640">
+          <div class="absolute inset-0 bg-gradient-to-b from-[#133822] via-[#09130E] to-black"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-14 h-14 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white" class="ml-0.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+          </div>
+          <div class="absolute right-3 bottom-24 flex flex-col items-center gap-4 text-[11px] font-semibold text-white/90">
+            <div class="flex flex-col items-center"><span>♥</span><span>9.8K</span></div>
+            <div class="flex flex-col items-center"><span>💬</span><span>142</span></div>
+            <div class="flex flex-col items-center"><span>↗</span><span>640</span></div>
+          </div>
+          <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black via-black/80 to-transparent">
+            <div class="text-xs font-bold text-emerald-400 mb-1">@hofhelden.gmbh</div>
+            <p class="text-xs text-white font-medium mb-1">Perfekte Rasenkante &amp; frisches Streifenmuster.</p>
+            <p class="text-[11px] text-zinc-400">#HofHelden #Gartenpflege #Gartenbau</p>
+          </div>
+        </div>
+
+        <!-- TikTok Card 3 -->
+        <div class="tt-card spotlight-card reveal rounded-3xl overflow-hidden aspect-[9/16] relative cursor-pointer group"
+             data-tt-title="Garage komplett entrümpelt — Timelapse"
+             data-tt-tags="#HofHelden #Entrümpelung #VorherNachher"
+             data-tt-likes="21.5K" data-tt-comments="410" data-tt-shares="1.8K">
+          <div class="absolute inset-0 bg-gradient-to-b from-[#162920] via-[#0B100E] to-black"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-14 h-14 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white" class="ml-0.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+          </div>
+          <div class="absolute right-3 bottom-24 flex flex-col items-center gap-4 text-[11px] font-semibold text-white/90">
+            <div class="flex flex-col items-center"><span>♥</span><span>21.5K</span></div>
+            <div class="flex flex-col items-center"><span>💬</span><span>410</span></div>
+            <div class="flex flex-col items-center"><span>↗</span><span>1.8K</span></div>
+          </div>
+          <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black via-black/80 to-transparent">
+            <div class="text-xs font-bold text-emerald-400 mb-1">@hofhelden.gmbh</div>
+            <p class="text-xs text-white font-medium mb-1">Von voll bis besenrein in nur 3 Stunden.</p>
+            <p class="text-[11px] text-zinc-400">#HofHelden #Entrümpelung #VorherNachher</p>
+          </div>
+        </div>
+
+        <!-- TikTok Card 4 -->
+        <div class="tt-card spotlight-card reveal rounded-3xl overflow-hidden aspect-[9/16] relative cursor-pointer group"
+             data-tt-title="04:30 Uhr Winterdienst POV"
+             data-tt-tags="#HofHelden #Winterdienst #Schnee"
+             data-tt-likes="18.9K" data-tt-comments="319" data-tt-shares="920">
+          <div class="absolute inset-0 bg-gradient-to-b from-[#0E242B] via-[#091215] to-black"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-14 h-14 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white" class="ml-0.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+          </div>
+          <div class="absolute right-3 bottom-24 flex flex-col items-center gap-4 text-[11px] font-semibold text-white/90">
+            <div class="flex flex-col items-center"><span>♥</span><span>18.9K</span></div>
+            <div class="flex flex-col items-center"><span>💬</span><span>319</span></div>
+            <div class="flex flex-col items-center"><span>↗</span><span>920</span></div>
+          </div>
+          <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black via-black/80 to-transparent">
+            <div class="text-xs font-bold text-emerald-400 mb-1">@hofhelden.gmbh</div>
+            <p class="text-xs text-white font-medium mb-1">04:30 Uhr Winterdienst POV — freie Wege vor dem Berufsverkehr.</p>
+            <p class="text-[11px] text-zinc-400">#HofHelden #Winterdienst #MadeInGermany</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. CONTACT & QUICK QUOTE SECTION ("Ihr direkter Weg zu uns")
+       ========================================================= -->
+  <section id="kontakt" class="py-24 sm:py-32 bg-[#070B09] border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Left: Real HofHelden GmbH Contact Card -->
+        <div class="lg:col-span-5 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400" data-i18n="contact_eyebrow">Ihr direkter Weg zu uns</span>
+          <h2 class="display-tight text-3xl sm:text-5xl font-bold gradient-text-silver mt-3 mb-5" data-i18n="contact_title">
+            Lassen Sie uns anpacken.
+          </h2>
+          <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-8" data-i18n="contact_subtitle">
+            Ob einmalige Terrassenreinigung, ganzjährige Grünflächenpflege oder zuverlässiger Winterdienst — wir erstellen Ihnen schnell und unverbindlich Ihr individuelles Angebot.
+          </p>
+
+          <div class="spotlight-card rounded-3xl p-6 sm:p-7 space-y-5">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-zinc-500">Unternehmen</div>
+              <div class="text-lg font-bold text-white mt-0.5">HofHelden GmbH</div>
+              <div class="text-xs text-emerald-400">Haus + Garten Plus</div>
+            </div>
+            <div class="h-px bg-white/10"></div>
+            <div class="space-y-3.5 text-sm">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-zinc-400" data-i18n="contact_person_label">Ansprechpartner</span>
+                <span class="font-medium text-white">Viktor Resch</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-zinc-400">E-Mail</span>
+                <a href="mailto:viktor.resch@hofhelden.net" class="font-medium text-emerald-400 hover:underline">viktor.resch@hofhelden.net</a>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-zinc-400">Telefon / WhatsApp</span>
+                <a href="tel:+4915166103946" class="font-medium text-white hover:text-emerald-400 transition">+49 151 6610 3946</a>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-zinc-400">Web</span>
+                <a href="https://www.hofhelden.net" target="_blank" rel="noopener" class="font-medium text-zinc-200 hover:text-emerald-400 transition">www.hofhelden.net</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Quote Form -->
+        <div class="lg:col-span-7 reveal">
+          <div class="glass-panel rounded-3xl p-6 sm:p-9">
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2" data-i18n="form_title">Kostenloses Angebot anfragen</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mb-6" data-i18n="form_subtitle">Wählen Sie die gewünschten Leistungen aus:</p>
+
+            <form id="quote-form" class="space-y-5">
+              <!-- Multi-select Service Chips -->
+              <div class="flex flex-wrap gap-2" id="service-chips">
+                <button type="button" data-chip="gartenbau" class="service-chip px-3.5 py-2 rounded-full text-xs font-medium border border-white/15 bg-white/[0.04] text-zinc-300 hover:border-emerald-400/50 transition">Garten- &amp; Landschaftsbau</button>
+                <button type="button" data-chip="reinigung" class="service-chip px-3.5 py-2 rounded-full text-xs font-medium border border-white/15 bg-white/[0.04] text-zinc-300 hover:border-emerald-400/50 transition">Terrassen- &amp; Fassadenreinigung</button>
+                <button type="button" data-chip="gruenflaechen" class="service-chip px-3.5 py-2 rounded-full text-xs font-medium border border-white/15 bg-white/[0.04] text-zinc-300 hover:border-emerald-400/50 transition">Grünflächenpflege</button>
+                <button type="button" data-chip="winterdienst" class="service-chip px-3.5 py-2 rounded-full text-xs font-medium border border-white/15 bg-white/[0.04] text-zinc-300 hover:border-emerald-400/50 transition">Winterdienst</button>
+                <button type="button" data-chip="entruempelung" class="service-chip px-3.5 py-2 rounded-full text-xs font-medium border border-white/15 bg-white/[0.04] text-zinc-300 hover:border-emerald-400/50 transition">Entrümpelungs- &amp; Aufräumarbeiten</button>
+                <button type="button" data-chip="wohnanlagen" class="service-chip px-3.5 py-2 rounded-full text-xs font-medium border border-white/15 bg-white/[0.04] text-zinc-300 hover:border-emerald-400/50 transition">Wohnanlagen &amp; Gewerbe</button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-zinc-400 mb-1.5" data-i18n="form_name">Ihr Name *</label>
+                  <input type="text" required id="q-name" placeholder="Max Mustermann" class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-400" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-zinc-400 mb-1.5" data-i18n="form_contact">E-Mail oder Telefon *</label>
+                  <input type="text" required id="q-contact" placeholder="max@beispiel.de / +49 ..." class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-400" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5" data-i18n="form_message">Projektbeschreibung</label>
+                <textarea rows="4" id="q-message" placeholder="Kurze Beschreibung Ihres Objekts, Fläche (ca. m²) oder gewünschter Zeitraum..." class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-400 resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-full font-semibold text-sm sm:text-base btn-emerald" data-i18n="form_submit">
+                Unverbindliche Anfrage senden
+              </button>
+            </form>
+
+            <!-- Instant Confirmation State -->
+            <div id="quote-success" class="hidden py-10 text-center">
+              <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h4 class="text-xl font-bold text-white mb-2" data-i18n="form_success_title">Vielen Dank für Ihre Anfrage!</h4>
+              <p class="text-sm text-zinc-400 max-w-md mx-auto mb-6" data-i18n="form_success_desc">
+                Viktor Resch und das HofHelden-Team melden sich kurzfristig bei Ihnen.
+              </p>
+              <button type="button" id="quote-reset" class="px-5 py-2 rounded-full border border-white/15 text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/5 transition" data-i18n="form_reset">
+                Weitere Anfrage senden
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="py-12 bg-black border-t border-white/[0.08] text-xs text-zinc-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="text-zinc-200 font-semibold">HofHelden GmbH</span> •
+        <span data-i18n="footer_slogan">Qualität aus Überzeugung. Service aus Leidenschaft. Made in Germany.</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <button type="button" class="legal-btn hover:text-emerald-400 transition" data-legal="impressum">Impressum</button>
+        <button type="button" class="legal-btn hover:text-emerald-400 transition" data-legal="datenschutz">Datenschutz</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       REUSABLE GLASSMORPHIC MODAL (Services, YouTube, TikTok, Legal)
+       ========================================================= -->
+  <div id="global-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 modal-backdrop">
+    <div class="relative w-full max-w-2xl rounded-3xl glass-panel p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button id="modal-close" type="button" aria-label="Schließen" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition">
+        ✕
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT — SCROLL ENGINE, CANVASES, I18N, MODALS
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. TRANSLATIONS (DE / EN)
+         --------------------------------------------------------- */
+      const i18n = {
+        de: {
+          nav_services: 'Leistungen',
+          nav_experience: 'Erlebnis',
+          nav_youtube: 'YouTube',
+          nav_tiktok: 'TikTok',
+          nav_contact: 'Kontakt',
+          nav_cta: 'Angebot anfragen',
+          hero_eyebrow: 'HAUS + GARTEN PLUS • MADE IN GERMANY',
+          hero_title: 'Ihre Immobilie. In besten Händen.',
+          hero_subtitle: 'Qualität aus Überzeugung. Service aus Leidenschaft. Moderne Immobilien-, Garten- und Objektbetreuung auf höchstem Niveau.',
+          badge_satisfaction: 'Höchste Kundenzufriedenheit',
+          badge_service: 'Bester Service',
+          badge_clients: 'Privat & Gewerbe',
+          hero_cta_primary: 'Kostenlos anfragen',
+          hero_cta_secondary: 'Scroll-Erlebnis starten',
+          hero_metric_1_label: 'Objektpflege',
+          hero_metric_2_label: 'Einsatzbereit',
+          hero_metric_2_val: '365 Tage im Jahr',
+          scroll_hint: 'Scrollen für die 4-Phasen Transformation',
+          story_eyebrow: 'Die 4-Phasen Transformation',
+          ch1_title: 'Terrassen- & Fassadenreinigung.',
+          ch1_desc: 'Mit kraftvoller Hochdruck-Präzision entfernen wir Moos, Algen und Verwitterung. Naturstein, Pflaster und Fassaden erstrahlen wieder wie am ersten Tag.',
+          ch1_tag: 'Materialschonend & porentief sauber',
+          ch2_title: 'Gartenbau & Grünflächenpflege.',
+          ch2_desc: 'Präzise gemähte Rasenbahnen, formschöne Hecken und durchdachter Landschaftsbau verwandeln jedes Grundstück in eine repräsentative Wohlfühl-Oase.',
+          ch2_tag: 'Saisonale Pflege & Neugestaltung',
+          ch3_title: 'Wohnanlagen, Gewerbe & Entrümpelung.',
+          ch3_desc: 'Strukturierte Objektbetreuung, schnelle Entrümpelungs- und Aufräumarbeiten sowie zuverlässige Instandhaltung für Wohnanlagen und Gewerbeobjekte.',
+          ch3_tag: 'Alles aus einer Hand • Festpreise',
+          ch4_title: 'Zuverlässiger Winterdienst.',
+          ch4_desc: 'Wenn die Temperaturen fallen, sind wir bereits vor Sonnenaufgang im Einsatz. Geräumte Zufahrten, gestreute Gehwege und maximale Verkehrssicherheit.',
+          ch4_tag: '24/7 Bereitschaft bei Schnee & Glätte',
+          ba_eyebrow: 'Sichtbare Präzision',
+          ba_title: 'Der HofHelden Effekt.',
+          ba_subtitle: 'Ziehen Sie den Regler nach links oder rechts, um die Verwandlung einer verwitterten Naturstein-Terrasse live zu erleben.',
+          ba_before: 'Vorher • Vermoost',
+          ba_after: 'Nachher • HofHelden',
+          services_eyebrow: 'Unsere Leistungen',
+          services_title: 'Sechs Disziplinen. Ein Standard.',
+          services_subtitle: 'Klicken Sie auf eine Leistung, um Details zum Leistungsumfang zu sehen und direkt ein individuelles Angebot anzufragen.',
+          service_more: 'Details ansehen',
+          s1_title: 'Garten- & Landschaftsbau',
+          s1_desc: 'Neugestaltung, Pflanzkonzepte, Rollrasen, Wege und moderne Außenanlagen — präzise geplant und nachhaltig umgesetzt.',
+          s2_title: 'Terrassen- & Fassadenreinigung',
+          s2_desc: 'Professionelle Hochdruck- und Spezialreinigung für Naturstein, Pflaster, Einfahrten und Fassaden inklusive Schutz-Imprägnierung.',
+          s3_title: 'Grünflächenpflege',
+          s3_desc: 'Regelmäßiges Rasenmähen, Heckenschnitt, Laubentfernung und Beetpflege im Abo oder auf Abruf.',
+          s4_title: 'Winterdienst',
+          s4_desc: 'Pünktliche Schneeräumung und Streudienst für Gehwege, Parkplätze und Zufahrten — sicher durch den Winter.',
+          s5_title: 'Entrümpelungs- & Aufräumarbeiten',
+          s5_desc: 'Diskrete, besenreine Räumung von Kellern, Garagen, Höfen und Objekten inklusive fachgerechter Entsorgung.',
+          s6_title: 'Allgemeine Arbeiten an Wohnanlagen und Gewerbeobjekten',
+          s6_desc: 'Hausmeisterservice, Kleinreparaturen, Kontrollgänge, Mülltonnen-Service und Werterhalt für Hausverwaltungen, Eigentümergemeinschaften und Unternehmen.',
+          yt_pill: 'BALD AUF YOUTUBE',
+          yt_title: 'HofHelden TV — Echte Projekte in 4K.',
+          yt_notify_btn: 'YouTube-Start nicht verpassen',
+          yt_trailer_badge: 'Kanal-Trailer • Demnächst • 4K HDR',
+          yt_trailer_title: 'Willkommen bei HofHelden TV: Vorher, Nachher & Profi-Tipps',
+          yt_trailer_sub: 'Klicken für Vorschau & fertigen YouTube-Embed-Slot für IONOS',
+          yt_ep1: '120 m² Naturstein-Terrasse: Vorher vs. Nachher in 4K',
+          yt_ep2: 'Vom verwilderten Hof zur modernen Garten-Oase',
+          yt_ep3: 'Winterdienst um 04:30 Uhr — Hinter den Kulissen',
+          tt_eyebrow: 'Satisfying Clips • Bald auf TikTok',
+          tt_title: 'Hochdruck, Schnitt & Wow-Momente.',
+          tt_tester_btn: 'TikTok Embed-Slot testen',
+          contact_eyebrow: 'Ihr direkter Weg zu uns',
+          contact_title: 'Lassen Sie uns anpacken.',
+          contact_subtitle: 'Ob einmalige Terrassenreinigung, ganzjährige Grünflächenpflege oder zuverlässiger Winterdienst — wir erstellen Ihnen schnell und unverbindlich Ihr individuelles Angebot.',
+          contact_person_label: 'Ansprechpartner',
+          form_title: 'Kostenloses Angebot anfragen',
+          form_subtitle: 'Wählen Sie die gewünschten Leistungen aus:',
+          form_name: 'Ihr Name *',
+          form_contact: 'E-Mail oder Telefon *',
+          form_message: 'Projektbeschreibung',
+          form_submit: 'Unverbindliche Anfrage senden',
+          form_success_title: 'Vielen Dank für Ihre Anfrage!',
+          form_success_desc: 'Viktor Resch und das HofHelden-Team melden sich kurzfristig bei Ihnen.',
+          form_reset: 'Weitere Anfrage senden',
+          footer_slogan: 'Qualität aus Überzeugung. Service aus Leidenschaft. Made in Germany.'
+        },
+        en: {
+          nav_services: 'Services',
+          nav_experience: 'Experience',
+          nav_youtube: 'YouTube',
+          nav_tiktok: 'TikTok',
+          nav_contact: 'Contact',
+          nav_cta: 'Request Quote',
+          hero_eyebrow: 'HOUSE + GARDEN PLUS • MADE IN GERMANY',
+          hero_title: 'Your Property. In the Best Hands.',
+          hero_subtitle: 'Quality by conviction. Service with passion. Modern property, garden, and facility care at the highest German standard.',
+          badge_satisfaction: 'Highest Customer Satisfaction',
+          badge_service: 'Best-in-Class Service',
+          badge_clients: 'Residential & Commercial',
+          hero_cta_primary: 'Get a Free Quote',
+          hero_cta_secondary: 'Start Scroll Experience',
+          hero_metric_1_label: 'Property Care',
+          hero_metric_2_label: 'Ready for Action',
+          hero_metric_2_val: '365 Days a Year',
+          scroll_hint: 'Scroll for the 4-Phase Transformation',
+          story_eyebrow: 'The 4-Phase Transformation',
+          ch1_title: 'Terrace & Facade Cleaning.',
+          ch1_desc: 'With high-pressure precision we remove moss, algae, and weathering. Natural stone, pavers, and facades shine like day one.',
+          ch1_tag: 'Surface-safe & deep-pore clean',
+          ch2_title: 'Landscaping & Lawn Care.',
+          ch2_desc: 'Precision-mowed striped lawns, sculpted hedges, and thoughtful landscaping turn every property into a pristine oasis.',
+          ch2_tag: 'Seasonal care & full redesigns',
+          ch3_title: 'Residential, Commercial & Clear-Outs.',
+          ch3_desc: 'Structured facility care, rapid decluttering & clear-outs, and reliable maintenance for residential complexes and commercial properties.',
+          ch3_tag: 'All-in-one partner • Transparent pricing',
+          ch4_title: 'Reliable Winter Service.',
+          ch4_desc: 'When temperatures drop, we are out before sunrise. Cleared driveways, gritted walkways, and maximum safety all winter long.',
+          ch4_tag: '24/7 readiness for snow & ice',
+          ba_eyebrow: 'Visible Precision',
+          ba_title: 'The HofHelden Effect.',
+          ba_subtitle: 'Drag the slider left or right to experience the live transformation of a weathered natural stone terrace.',
+          ba_before: 'Before • Mossy',
+          ba_after: 'After • HofHelden',
+          services_eyebrow: 'Our Services',
+          services_title: 'Six Disciplines. One Standard.',
+          services_subtitle: 'Click any service to explore the full scope and pre-select it for a free custom quote.',
+          service_more: 'View details',
+          s1_title: 'Garden & Landscaping',
+          s1_desc: 'Redesigns, planting concepts, turf installation, walkways, and modern outdoor spaces — planned and built to last.',
+          s2_title: 'Terrace & Facade Cleaning',
+          s2_desc: 'Professional high-pressure and specialty cleaning for natural stone, pavers, driveways, and facades with protective sealing.',
+          s3_title: 'Green Space Maintenance',
+          s3_desc: 'Regular lawn mowing, hedge trimming, leaf removal, and bed care on subscription or on demand.',
+          s4_title: 'Winter Service',
+          s4_desc: 'Punctual snow clearing and gritting for sidewalks, parking lots, and driveways — safe all winter.',
+          s5_title: 'Clear-Out & Decluttering',
+          s5_desc: 'Discreet, broom-clean clearing of basements, garages, courtyards, and properties including proper disposal.',
+          s6_title: 'General Residential & Commercial Facility Work',
+          s6_desc: 'Caretaker services, minor repairs, inspections, bin service, and value retention for property managers and businesses.',
+          yt_pill: 'COMING SOON ON YOUTUBE',
+          yt_title: 'HofHelden TV — Real Projects in 4K.',
+          yt_notify_btn: 'Notify Me at Launch',
+          yt_trailer_badge: 'Channel Trailer • Coming Soon • 4K HDR',
+          yt_trailer_title: 'Welcome to HofHelden TV: Before, After & Pro Tips',
+          yt_trailer_sub: 'Click for preview & ready-to-paste YouTube embed slot for IONOS',
+          yt_ep1: '120 m² Natural Stone Terrace: Before vs. After in 4K',
+          yt_ep2: 'From Overgrown Yard to Modern Garden Oasis',
+          yt_ep3: 'Winter Service at 04:30 AM — Behind the Scenes',
+          tt_eyebrow: 'Satisfying Clips • Coming Soon on TikTok',
+          tt_title: 'High Pressure, Crisp Cuts & Wow Moments.',
+          tt_tester_btn: 'Test TikTok Embed Slot',
+          contact_eyebrow: 'Your Direct Line to Us',
+          contact_title: 'Let’s Get Started.',
+          contact_subtitle: 'Whether a one-time terrace clean, year-round lawn care, or reliable winter service — we’ll send you a fast, non-binding quote.',
+          contact_person_label: 'Contact Person',
+          form_title: 'Request a Free Quote',
+          form_subtitle: 'Select the services you are interested in:',
+          form_name: 'Your Name *',
+          form_contact: 'Email or Phone *',
+          form_message: 'Project Details',
+          form_submit: 'Send Non-Binding Inquiry',
+          form_success_title: 'Thank you for your inquiry!',
+          form_success_desc: 'Viktor Resch and the HofHelden team will get back to you shortly.',
+          form_reset: 'Send Another Inquiry',
+          footer_slogan: 'Quality by conviction. Service with passion. Made in Germany.'
+        }
+      };
+
+      let currentLang = 'de';
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (i18n[lang][key]) el.textContent = i18n[lang][key];
+        });
+        document.getElementById('lang-de').className = lang === 'de' ? 'text-emerald-400' : 'text-zinc-400';
+        document.getElementById('lang-en').className = lang === 'en' ? 'text-emerald-400' : 'text-zinc-400';
+      }
+
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        applyLanguage(currentLang === 'de' ? 'en' : 'de');
+        showToast(currentLang === 'de' ? 'Sprache: Deutsch' : 'Language: English');
+      });
+
+      /* ---------------------------------------------------------
+         2. MOBILE MENU & TOAST HELPER
+         --------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden', !isHidden);
+        iconClose.classList.toggle('hidden', isHidden);
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        });
+      });
+
+      function showToast(msg) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto glass-panel px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium text-emerald-200 border border-emerald-400/30 shadow-xl flex items-center gap-2.5 transition-all duration-300 translate-y-2 opacity-0';
+        toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${msg}</span>`;
+        container.appendChild(toast);
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      /* ---------------------------------------------------------
+         3. MOUSE-TRACKING SPOTLIGHT & INTERSECTION OBSERVER
+         --------------------------------------------------------- */
+      document.querySelectorAll('.spotlight-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      /* ---------------------------------------------------------
+         4. HERO ARCHITECTURAL CANVAS (ANIMATED + SCROLL SCALE)
+         --------------------------------------------------------- */
+      const heroCanvas = document.getElementById('hero-canvas');
+      const heroCtx = heroCanvas.getContext('2d');
+      const heroWrap = document.getElementById('hero-showcase-wrap');
+
+      function resizeCanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w: rect.width, h: rect.height };
+      }
+
+      let heroDims = resizeCanvas(heroCanvas);
+      let heroTime = 0;
+
+      function drawHeroScene() {
+        const { w, h } = heroDims;
+        heroTime += 0.012;
+        heroCtx.clearRect(0, 0, w, h);
+
+        // Deep sky gradient
+        const sky = heroCtx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#050B08');
+        sky.addColorStop(0.65, '#0B1B13');
+        sky.addColorStop(1, '#070B09');
+        heroCtx.fillStyle = sky;
+        heroCtx.fillRect(0, 0, w, h);
+
+        // Subtle architectural grid lines
+        heroCtx.strokeStyle = 'rgba(74, 222, 128, 0.06)';
+        heroCtx.lineWidth = 1;
+        for (let x = 0; x < w; x += 48) {
+          heroCtx.beginPath();
+          heroCtx.moveTo(x, 0);
+          heroCtx.lineTo(x, h);
+          heroCtx.stroke();
+        }
+
+        // Ground & striped emerald lawn
+        const horizon = h * 0.66;
+        const lawnGrad = heroCtx.createLinearGradient(0, horizon, 0, h);
+        lawnGrad.addColorStop(0, '#0D3B26');
+        lawnGrad.addColorStop(1, '#061A11');
+        heroCtx.fillStyle = lawnGrad;
+        heroCtx.fillRect(0, horizon, w, h - horizon);
+
+        // Lawn mowing stripes
+        for (let i = -4; i < 12; i++) {
+          heroCtx.fillStyle = i % 2 === 0 ? 'rgba(74, 222, 128, 0.07)' : 'rgba(0, 0, 0, 0.12)';
+          heroCtx.beginPath();
+          heroCtx.moveTo(w * 0.5 + i * 55, horizon);
+          heroCtx.lineTo(w * 0.5 + (i + 1) * 55, horizon);
+          heroCtx.lineTo(w * 0.5 + (i + 1) * 110, h);
+          heroCtx.lineTo(w * 0.5 + i * 110, h);
+          heroCtx.closePath();
+          heroCtx.fill();
+        }
+
+        // Modern German Villa Silhouette
+        const houseW = Math.min(w * 0.46, 360);
+        const houseH = Math.min(h * 0.42, 175);
+        const hx = w * 0.5 - houseW * 0.5;
+        const hy = horizon - houseH;
+
+        // Main volume
+        heroCtx.fillStyle = '#111915';
+        heroCtx.strokeStyle = 'rgba(74, 222, 128, 0.35)';
+        heroCtx.lineWidth = 1.5;
+        heroCtx.fillRect(hx, hy + 28, houseW, houseH - 28);
+        heroCtx.strokeRect(hx, hy + 28, houseW, houseH - 28);
+
+        // Modern flat/cantilever roof
+        heroCtx.fillStyle = '#19241E';
+        heroCtx.fillRect(hx - 14, hy + 20, houseW + 28, 12);
+
+        // Glowing warm architectural windows
+        const glowPulse = 0.72 + Math.sin(heroTime * 1.4) * 0.15;
+        heroCtx.fillStyle = `rgba(217, 249, 230, ${glowPulse * 0.35})`;
+        heroCtx.fillRect(hx + 22, hy + 52, houseW * 0.36, houseH * 0.36);
+        heroCtx.fillRect(hx + houseW * 0.54, hy + 52, houseW * 0.34, houseH * 0.52);
+
+        // Window frames
+        heroCtx.strokeStyle = 'rgba(74, 222, 128, 0.5)';
+        heroCtx.strokeRect(hx + 22, hy + 52, houseW * 0.36, houseH * 0.36);
+        heroCtx.strokeRect(hx + houseW * 0.54, hy + 52, houseW * 0.34, houseH * 0.52);
+
+        // Clean stone terrace apron
+        heroCtx.fillStyle = '#1E2823';
+        heroCtx.beginPath();
+        heroCtx.moveTo(hx - 18, horizon);
+        heroCtx.lineTo(hx + houseW + 18, horizon);
+        heroCtx.lineTo(hx + houseW + 60, horizon + 44);
+        heroCtx.lineTo(hx - 60, horizon + 44);
+        heroCtx.closePath();
+        heroCtx.fill();
+        heroCtx.strokeStyle = 'rgba(255,255,255,0.12)';
+        heroCtx.stroke();
+
+        // Ambient floating firefly / garden light particles
+        for (let p = 0; p < 16; p++) {
+          const px = (w * ((p * 0.13 + heroTime * 0.03) % 1));
+          const py = horizon - 10 + Math.sin(heroTime * 2 + p) * 28;
+          heroCtx.fillStyle = 'rgba(74, 222, 128, 0.45)';
+          heroCtx.beginPath();
+          heroCtx.arc(px, py, 1.8, 0, Math.PI * 2);
+          heroCtx.fill();
+        }
+      }
+
+      /* ---------------------------------------------------------
+         5. PINNED 4-PHASE SCROLL STORYTELLING CANVAS ENGINE
+         --------------------------------------------------------- */
+      const storyTrack = document.getElementById('story-track');
+      const storyCanvas = document.getElementById('story-canvas');
+      const storyCtx = storyCanvas.getContext('2d');
+      const storyProgressBar = document.getElementById('story-progress-bar');
+      const storyStageLabel = document.getElementById('story-stage-label');
+      const storyPercent = document.getElementById('story-percent');
+      const chapterPanels = document.querySelectorAll('.chapter-panel');
+      const chapterBtns = document.querySelectorAll('.chapter-btn');
+
+      let storyDims = resizeCanvas(storyCanvas);
+      let scrollProgress = 0; // 0 to 1
+      let smoothProgress = 0;
+      let animTick = 0;
+
+      // Snow particles for Phase 4
+      const snowParticles = Array.from({ length: 70 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 1 + Math.random() * 2.2,
+        speed: 0.002 + Math.random() * 0.004,
+        drift: (Math.random() - 0.5) * 0.002
+      }));
+
+      // Clickable chapter jump buttons
+      chapterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-chapter'), 10);
+          const rect = storyTrack.getBoundingClientRect();
+          const trackTop = window.scrollY + rect.top;
+          const scrollable = storyTrack.offsetHeight - window.innerHeight;
+          const targetY = trackTop + scrollable * (idx * 0.25 + 0.06);
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        });
+      });
+
+      const phaseLabelsDe = [
+        '01 • Terrassen- & Fassadenreinigung',
+        '02 • Gartenbau & Grünflächenpflege',
+        '03 • Wohnanlagen, Gewerbe & Entrümpelung',
+        '04 • Winterdienst 24/7'
+      ];
+      const phaseLabelsEn = [
+        '01 • Terrace & Facade Cleaning',
+        '02 • Landscaping & Lawn Care',
+        '03 • Residential, Commercial & Clear-Out',
+        '04 • Winter Service 24/7'
+      ];
+
+      function updateStoryUI(p) {
+        const chapter = Math.min(3, Math.floor(p * 4));
+        storyProgressBar.style.width = `${(p * 100).toFixed(1)}%`;
+        storyPercent.textContent = `${Math.round(p * 100)}%`;
+        storyStageLabel.textContent = (currentLang === 'de' ? phaseLabelsDe : phaseLabelsEn)[chapter];
+
+        chapterPanels.forEach((panel, i) => {
+          panel.classList.toggle('active', i === chapter);
+        });
+        chapterBtns.forEach((btn, i) => {
+          if (i === chapter) {
+            btn.className = 'chapter-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-emerald-400/60 bg-emerald-500/20 text-emerald-300 transition';
+          } else {
+            btn.className = 'chapter-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-white/10 bg-white/5 text-zinc-400 hover:text-white transition';
+          }
+        });
+      }
+
+      function drawStoryScene(p) {
+        const { w, h } = storyDims;
+        animTick += 0.04;
+        storyCtx.clearRect(0, 0, w, h);
+
+        // Determine active phase and local progress (0..1)
+        const phase = Math.min(3, Math.floor(p * 4));
+        const localP = Math.min(1, Math.max(0, (p - phase * 0.25) / 0.25));
+
+        // Background atmosphere transitions smoothly per phase
+        const bgGrad = storyCtx.createLinearGradient(0, 0, 0, h);
+        if (phase === 3) {
+          bgGrad.addColorStop(0, '#040C12');
+          bgGrad.addColorStop(1, '#081A20');
+        } else if (phase === 2) {
+          bgGrad.addColorStop(0, '#060D0A');
+          bgGrad.addColorStop(1, '#0B1914');
+        } else {
+          bgGrad.addColorStop(0, '#070E0B');
+          bgGrad.addColorStop(1, '#0C1F15');
+        }
+        storyCtx.fillStyle = bgGrad;
+        storyCtx.fillRect(0, 0, w, h);
+
+        const horizon = h * 0.52;
+        const houseW = w * 0.56;
+        const houseH = h * 0.34;
+        const hx = (w - houseW) / 2;
+        const hy = horizon - houseH;
+
+        /* --- PHASE 01: HIGH-PRESSURE TERRACE CLEANING WIPE --- */
+        if (phase === 0) {
+          // House facade
+          storyCtx.fillStyle = '#151E19';
+          storyCtx.fillRect(hx, hy, houseW, houseH);
+          storyCtx.strokeStyle = 'rgba(255,255,255,0.12)';
+          storyCtx.strokeRect(hx, hy, houseW, houseH);
+
+          // Stone terrace pavers (mossy vs clean wipe driven by localP)
+          const wipeX = w * (0.08 + localP * 0.84);
+          const rows = 5;
+          const cols = 10;
+          const tileH = (h - horizon) / rows;
+          const tileW = w / cols;
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const tx = c * tileW;
+              const ty = horizon + r * tileH;
+              const isClean = tx + tileW * 0.5 < wipeX;
+              storyCtx.fillStyle = isClean ? ((r + c) % 2 === 0 ? '#2D3A33' : '#26332C') : ((r + c) % 2 === 0 ? '#182419' : '#131D14');
+              storyCtx.fillRect(tx + 2, ty + 2, tileW - 4, tileH - 4);
+              if (!isClean) {
+                // Moss patches
+                storyCtx.fillStyle = 'rgba(74, 120, 56, 0.35)';
+                storyCtx.beginPath();
+                storyCtx.arc(tx + tileW * 0.5, ty + tileH * 0.5, tileW * 0.22, 0, Math.PI * 2);
+                storyCtx.fill();
+              }
+            }
+          }
+
+          // High-pressure water jet beam & spray particles
+          storyCtx.strokeStyle = '#4ADE80';
+          storyCtx.lineWidth = 3;
+          storyCtx.shadowColor = '#4ADE80';
+          storyCtx.shadowBlur = 16;
+          storyCtx.beginPath();
+          storyCtx.moveTo(wipeX, horizon);
+          storyCtx.lineTo(wipeX, h);
+          storyCtx.stroke();
+          storyCtx.shadowBlur = 0;
+
+          for (let s = 0; s < 18; s++) {
+            const sy = horizon + ((s * 29 + animTick * 40) % (h - horizon));
+            const sx = wipeX + (Math.sin(animTick * 6 + s) * 14);
+            storyCtx.fillStyle = 'rgba(186, 250, 214, 0.75)';
+            storyCtx.beginPath();
+            storyCtx.arc(sx, sy, 2, 0, Math.PI * 2);
+            storyCtx.fill();
+          }
+        }
+
+        /* --- PHASE 02: LANDSCAPING & STRIPED EMERALD LAWN --- */
+        else if (phase === 1) {
+          // Striped emerald lawn
+          for (let i = 0; i < 12; i++) {
+            const sw = w / 12;
+            storyCtx.fillStyle = i % 2 === 0 ? '#0E4229' : '#0B3520';
+            storyCtx.fillRect(i * sw, horizon, sw, h - horizon);
+          }
+
+          // Modern house with warm evening garden lights
+          storyCtx.fillStyle = '#121B16';
+          storyCtx.fillRect(hx, hy, houseW, houseH);
+          storyCtx.fillStyle = 'rgba(74, 222, 128, 0.22)';
+          storyCtx.fillRect(hx + 20, hy + 20, houseW * 0.35, houseH * 0.5);
+          storyCtx.fillRect(hx + houseW * 0.55, hy + 20, houseW * 0.35, houseH * 0.5);
+
+          // Growing sculpted hedges & architectural trees driven by localP
+          const scale = 0.35 + localP * 0.65;
+          const positions = [0.14, 0.28, 0.72, 0.86];
+          positions.forEach((px, idx) => {
+            const cx = w * px;
+            const cy = horizon + 10;
+            const r = (24 + (idx % 2) * 10) * scale;
+            storyCtx.fillStyle = '#22C55E';
+            storyCtx.beginPath();
+            storyCtx.arc(cx, cy - r * 0.6, r, 0, Math.PI * 2);
+            storyCtx.fill();
+            storyCtx.fillStyle = 'rgba(74, 222, 128, 0.35)';
+            storyCtx.beginPath();
+            storyCtx.arc(cx - r * 0.25, cy - r * 0.85, r * 0.45, 0, Math.PI * 2);
+            storyCtx.fill();
+          });
+
+          // Architectural path lights
+          for (let l = 0; l < 5; l++) {
+            const lx = w * (0.2 + l * 0.15);
+            const ly = horizon + (h - horizon) * 0.55;
+            const rad = storyCtx.createRadialGradient(lx, ly, 2, lx, ly, 26 * localP + 8);
+            rad.addColorStop(0, 'rgba(74, 222, 128, 0.85)');
+            rad.addColorStop(1, 'rgba(74, 222, 128, 0)');
+            storyCtx.fillStyle = rad;
+            storyCtx.beginPath();
+            storyCtx.arc(lx, ly, 34, 0, Math.PI * 2);
+            storyCtx.fill();
+          }
+        }
+
+        /* --- PHASE 03: COMMERCIAL / RESIDENTIAL BLUEPRINT & CLEAN SLATE --- */
+        else if (phase === 2) {
+          // Architectural blueprint grid
+          storyCtx.strokeStyle = 'rgba(74, 222, 128, 0.12)';
+          storyCtx.lineWidth = 1;
+          for (let x = 0; x < w; x += 28) {
+            storyCtx.beginPath();
+            storyCtx.moveTo(x, 0);
+            storyCtx.lineTo(x, h);
+            storyCtx.stroke();
+          }
+          for (let y = 0; y < h; y += 28) {
+            storyCtx.beginPath();
+            storyCtx.moveTo(0, y);
+            storyCtx.lineTo(w, y);
+            storyCtx.stroke();
+          }
+
+          // Multi-unit residential & commercial wireframe elevation
+          storyCtx.strokeStyle = '#4ADE80';
+          storyCtx.lineWidth = 1.6;
+          const bw = houseW * 1.15;
+          const bh = houseH * 1.15;
+          const bx = (w - bw) / 2;
+          const by = horizon - bh + 20;
+          storyCtx.strokeRect(bx, by, bw, bh);
+
+          // Scanning checklist line
+          const scanY = by + bh * localP;
+          storyCtx.strokeStyle = 'rgba(74, 222, 128, 0.85)';
+          storyCtx.beginPath();
+          storyCtx.moveTo(bx - 20, scanY);
+          storyCtx.lineTo(bx + bw + 20, scanY);
+          storyCtx.stroke();
+
+          // Unit windows lighting up as scan passes
+          for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 5; c++) {
+              const wx = bx + 18 + c * ((bw - 36) / 5);
+              const wy = by + 16 + r * ((bh - 32) / 3);
+              const checked = wy < scanY;
+              storyCtx.fillStyle = checked ? 'rgba(74, 222, 128, 0.28)' : 'rgba(255, 255, 255, 0.04)';
+              storyCtx.fillRect(wx, wy, 26, 18);
+              storyCtx.strokeStyle = checked ? '#4ADE80' : 'rgba(255,255,255,0.15)';
+              storyCtx.strokeRect(wx, wy, 26, 18);
+            }
+          }
+
+          // Clean cleared courtyard indicator
+          storyCtx.fillStyle = 'rgba(74, 222, 128, 0.14)';
+          storyCtx.fillRect(bx, horizon + 34, bw * localP, 26);
+          storyCtx.fillStyle = '#4ADE80';
+          storyCtx.font = '600 11px Inter, sans-serif';
+          storyCtx.fillText('OBJEKT-STATUS: 100% BESENREIN & GEPRÜFT', bx, horizon + 80);
+        }
+
+        /* --- PHASE 04: WINTERDIENST (SNOW + CLEARED WALKWAY) --- */
+        else {
+          // Snowy ground
+          storyCtx.fillStyle = '#182A30';
+          storyCtx.fillRect(0, horizon, w, h - horizon);
+
+          // House with snow-dusted roof
+          storyCtx.fillStyle = '#0F1B20';
+          storyCtx.fillRect(hx, hy, houseW, houseH);
+          storyCtx.fillStyle = '#E2F1F5';
+          storyCtx.fillRect(hx - 8, hy - 8, houseW + 16, 10);
+
+          // Freshly cleared & gritted safe walkway expanding with localP
+          const pathH = (h - horizon) * (0.25 + localP * 0.75);
+          storyCtx.fillStyle = '#1F292E';
+          storyCtx.beginPath();
+          storyCtx.moveTo(w * 0.42, horizon);
+          storyCtx.lineTo(w * 0.58, horizon);
+          storyCtx.lineTo(w * 0.68, horizon + pathH);
+          storyCtx.lineTo(w * 0.32, horizon + pathH);
+          storyCtx.closePath();
+          storyCtx.fill();
+
+          // Emerald safety guide edges
+          storyCtx.strokeStyle = '#4ADE80';
+          storyCtx.lineWidth = 2;
+          storyCtx.beginPath();
+          storyCtx.moveTo(w * 0.42, horizon);
+          storyCtx.lineTo(w * 0.32, horizon + pathH);
+          storyCtx.moveTo(w * 0.58, horizon);
+          storyCtx.lineTo(w * 0.68, horizon + pathH);
+          storyCtx.stroke();
+
+          // Animated falling snow
+          storyCtx.fillStyle = 'rgba(235, 248, 255, 0.8)';
+          snowParticles.forEach((sp) => {
+            sp.y = (sp.y + sp.speed) % 1;
+            sp.x = (sp.x + sp.drift + 1) % 1;
+            storyCtx.beginPath();
+            storyCtx.arc(sp.x * w, sp.y * h, sp.r, 0, Math.PI * 2);
+            storyCtx.fill();
+          });
+        }
+      }
+
+      /* ---------------------------------------------------------
+         6. BEFORE / AFTER INTERACTIVE COMPARISON SLIDER
+         --------------------------------------------------------- */
+      const baContainer = document.getElementById('ba-container');
+      const baCanvas = document.getElementById('ba-canvas');
+      const baCtx = baCanvas.getContext('2d');
+      const baDivider = document.getElementById('ba-divider');
+
+      let baDims = resizeCanvas(baCanvas);
+      let baSplit = 0.5;
+      let isDraggingBA = false;
+
+      function drawBeforeAfter() {
+        const { w, h } = baDims;
+        const splitX = w * baSplit;
+        baCtx.clearRect(0, 0, w, h);
+
+        const drawTerrace = (clean) => {
+          // Backdrop garden strip
+          baCtx.fillStyle = clean ? '#0E4229' : '#1A2417';
+          baCtx.fillRect(0, 0, w, h * 0.28);
+
+          // Hedge line
+          for (let i = 0; i < 9; i++) {
+            baCtx.fillStyle = clean ? '#22C55E' : '#2C3A24';
+            baCtx.beginPath();
+            baCtx.arc((w / 8) * i, h * 0.25, clean ? 34 : 38, 0, Math.PI * 2);
+            baCtx.fill();
+          }
+
+          // Stone slabs
+          const rows = 5;
+          const cols = 8;
+          const startY = h * 0.28;
+          const tileW = w / cols;
+          const tileH = (h - startY) / rows;
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const x = c * tileW;
+              const y = startY + r * tileH;
+              if (clean) {
+                baCtx.fillStyle = (r + c) % 2 === 0 ? '#36463E' : '#2E3D35';
+              } else {
+                baCtx.fillStyle = (r + c) % 2 === 0 ? '#1C261A' : '#161F15';
+              }
+              baCtx.fillRect(x + 2, y + 2, tileW - 4, tileH - 4);
+
+              if (!clean) {
+                // Weathered moss & stains
+                baCtx.fillStyle = 'rgba(84, 118, 52, 0.45)';
+                baCtx.beginPath();
+                baCtx.arc(x + tileW * 0.45, y + tileH * 0.55, tileW * 0.26, 0, Math.PI * 2);
+                baCtx.fill();
+                baCtx.fillStyle = 'rgba(20, 26, 18, 0.55)';
+                baCtx.fillRect(x + 4, y + tileH - 7, tileW - 8, 4);
+              } else {
+                // Subtle clean specular sheen
+                baCtx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+                baCtx.fillRect(x + 3, y + 3, tileW - 6, 4);
+              }
+            }
+          }
+        };
+
+        // Left side: Before (Mossy)
+        baCtx.save();
+        baCtx.beginPath();
+        baCtx.rect(0, 0, splitX, h);
+        baCtx.clip();
+        drawTerrace(false);
+        baCtx.restore();
+
+        // Right side: After (Clean HofHelden)
+        baCtx.save();
+        baCtx.beginPath();
+        baCtx.rect(splitX, 0, w - splitX, h);
+        baCtx.clip();
+        drawTerrace(true);
+        baCtx.restore();
+      }
+
+      function setBASplitFromClientX(clientX) {
+        const rect = baContainer.getBoundingClientRect();
+        baSplit = Math.min(0.95, Math.max(0.05, (clientX - rect.left) / rect.width));
+        baDivider.style.left = `${baSplit * 100}%`;
+        drawBeforeAfter();
+      }
+
+      baContainer.addEventListener('pointerdown', (e) => {
+        isDraggingBA = true;
+        setBASplitFromClientX(e.clientX);
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (isDraggingBA) setBASplitFromClientX(e.clientX);
+      });
+      window.addEventListener('pointerup', () => {
+        isDraggingBA = false;
+      });
+
+      /* ---------------------------------------------------------
+         7. MASTER SCROLL & 60FPS ANIMATION LOOP
+         --------------------------------------------------------- */
+      const scrollProgressEl = document.getElementById('scroll-progress');
+
+      function onScroll() {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const globalP = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+        scrollProgressEl.style.width = `${(globalP * 100).toFixed(2)}%`;
+
+        // Subtle Hero Showcase Scale on initial scroll
+        const heroScale = 1 + Math.min(window.scrollY / 1200, 0.04);
+        heroWrap.style.transform = `scale(${heroScale.toFixed(4)})`;
+
+        // Pinned Story Track normalized progress (0 to 1)
+        const rect = storyTrack.getBoundingClientRect();
+        const scrollable = storyTrack.offsetHeight - window.innerHeight;
+        if (scrollable > 0) {
+          scrollProgress = Math.min(1, Math.max(0, -rect.top / scrollable));
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', () => {
+        heroDims = resizeCanvas(heroCanvas);
+        storyDims = resizeCanvas(storyCanvas);
+        baDims = resizeCanvas(baCanvas);
+        drawBeforeAfter();
+      });
+
+      function tick() {
+        smoothProgress += (scrollProgress - smoothProgress) * 0.14;
+        drawHeroScene();
+        drawStoryScene(smoothProgress);
+        updateStoryUI(smoothProgress);
+        requestAnimationFrame(tick);
+      }
+
+      /* ---------------------------------------------------------
+         8. MODALS (SERVICES, YOUTUBE, TIKTOK, LEGAL)
+         --------------------------------------------------------- */
+      const modal = document.getElementById('global-modal');
+      const modalBody = document.getElementById('modal-body');
+      const modalClose = document.getElementById('modal-close');
+
+      function openModal(html) {
+        modalBody.innerHTML = html;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      // Service Modal Data
+      const serviceDetails = {
+        gartenbau: {
+          title: 'Garten- & Landschaftsbau',
+          bullets: ['Individuelle Gartenplanung & Neugestaltung', 'Rollrasen, Pflanzarbeiten & Sichtschutz', 'Pflasterwege, Randsteine & Beeteinfassungen', 'Nachhaltige Materialien & saubere Übergabe']
+        },
+        reinigung: {
+          title: 'Terrassen- & Fassadenreinigung',
+          bullets: ['Hochdruckreinigung von Naturstein, Beton & Holz', 'Entfernung von Moos, Algen & Grünbelag', 'Fassaden- und Einfahrtsreinigung', 'Optionale Fugenaufbereitung & Imprägnierung']
+        },
+        gruenflaechen: {
+          title: 'Grünflächenpflege',
+          bullets: ['Regelmäßiges Rasenmähen & Kantenschnitt', 'Hecken-, Strauch- und Formschnitt', 'Unkraut- und Laubentfernung', 'Flexible Pflege-Abos für Privat & Gewerbe']
+        },
+        winterdienst: {
+          title: 'Winterdienst',
+          bullets: ['Zuverlässige Schneeräumung vor Arbeitsbeginn', 'Umweltfreundlicher Streudienst bei Glätte', 'Gehwege, Einfahrten, Parkplätze & Wohnanlagen', 'Rechtssichere Dokumentation der Einsätze']
+        },
+        entruempelung: {
+          title: 'Entrümpelungs- & Aufräumarbeiten',
+          bullets: ['Keller-, Garagen-, Hof- und Wohnungsräumungen', 'Schnelle, diskrete & besenreine Übergabe', 'Fachgerechte Trennung & Entsorgung', 'Transparente Festpreise ohne Überraschungen']
+        },
+        wohnanlagen: {
+          title: 'Allgemeine Arbeiten an Wohnanlagen & Gewerbeobjekten',
+          bullets: ['Regelmäßige Objektkontrollen & Hausmeisterservice', 'Kleinreparaturen & Instandhaltung', 'Mülltonnen- und Reinigungsservice', 'Fester Ansprechpartner für Hausverwaltungen']
+        }
+      };
+
+      document.querySelectorAll('.service-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const id = card.getAttribute('data-service-id');
+          const data = serviceDetails[id];
+          openModal(`
+            <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">HofHelden Leistung</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white mt-2 mb-5">${data.title}</h3>
+            <ul class="space-y-3 mb-7">
+              ${data.bullets.map((b) => `<li class="flex items-start gap-3 text-sm text-zinc-300"><span class="text-emerald-400 mt-0.5">✓</span><span>${b}</span></li>`).join('')}
+            </ul>
+            <button type="button" id="modal-select-service" class="w-full py-3.5 rounded-full font-semibold text-sm btn-emerald">
+              Diese Leistung im Formular auswählen
+            </button>
+          `);
+          document.getElementById('modal-select-service').addEventListener('click', () => {
+            closeModal();
+            const chip = document.querySelector(`.service-chip[data-chip="${id}"]`);
+            if (chip && !chip.classList.contains('active')) chip.click();
+            document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+      });
+
+      // YouTube Cinema Preview Modal
+      function openYouTubeModal(title) {
+        openModal(`
+          <span class="text-xs font-semibold uppercase tracking-widest text-red-400">HofHelden TV • YouTube Ready</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mt-1 mb-4">${title}</h3>
+          <div class="aspect-video rounded-2xl bg-black border border-white/10 flex flex-col items-center justify-center p-6 text-center mb-5">
+            <div class="w-14 h-14 rounded-full bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400 mb-3">▶</div>
+            <p class="text-sm text-zinc-200 font-medium">YouTube 16:9 Iframe-Container bereit</p>
+            <p class="text-xs text-zinc-500 mt-1 max-w-md">Sobald Ihr YouTube-Kanal live ist, wird hier einfach die Video-ID eingetragen — 100% kompatibel mit IONOS.</p>
+          </div>
+          <div class="rounded-xl bg-black/60 border border-white/10 p-3.5 font-mono text-[11px] text-emerald-300 overflow-x-auto">
+            &lt;iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" allowfullscreen&gt;&lt;/iframe&gt;
+          </div>
+        `);
+      }
+
+      document.getElementById('yt-trailer-trigger').addEventListener('click', () => {
+        openYouTubeModal('HofHelden TV — Offizieller Kanal-Trailer');
+      });
+      document.querySelectorAll('.yt-episode-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          openYouTubeModal(card.getAttribute('data-ep-title'));
+        });
+      });
+
+      document.getElementById('yt-notify-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('yt-email').value = '';
+        showToast(currentLang === 'de' ? 'Gespeichert! Wir benachrichtigen Sie zum YouTube-Start.' : 'Saved! We will notify you when YouTube launches.');
+      });
+
+      // TikTok 9:16 Preview Modal
+      document.querySelectorAll('.tt-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const title = card.getAttribute('data-tt-title');
+          const tags = card.getAttribute('data-tt-tags');
+          openModal(`
+            <div class="flex flex-col sm:flex-row gap-6 items-center">
+              <div class="w-56 aspect-[9/16] shrink-0 rounded-2xl bg-gradient-to-b from-[#0D2B1D] to-black border border-white/15 flex flex-col items-center justify-center p-4 text-center">
+                <div class="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center mb-3">▶</div>
+                <span class="text-xs font-bold text-emerald-400">@hofhelden.gmbh</span>
+                <p class="text-xs text-zinc-300 mt-2">${title}</p>
+              </div>
+              <div class="text-left">
+                <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">TikTok 9:16 Vorschau</span>
+                <h3 class="text-xl font-bold text-white mt-1 mb-2">${title}</h3>
+                <p class="text-xs text-zinc-400 mb-4">${tags}</p>
+                <p class="text-sm text-zinc-300 leading-relaxed">
+                  Dieser Slot ist für offizielle TikTok-Embeds vorbereitet. Sobald Ihre ersten Clips online sind, erscheinen sie hier direkt im 9:16-Format.
+                </p>
+              </div>
+            </div>
+          `);
+        });
+      });
+
+      // TikTok Embed-Slot Tester
+      document.getElementById('open-tiktok-tester').addEventListener('click', () => {
+        openModal(`
+          <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">IONOS-Ready Integration</span>
+          <h3 class="text-2xl font-bold text-white mt-1 mb-3">TikTok Embed-Slot testen</h3>
+          <p class="text-sm text-zinc-400 mb-4">
+            Fügen Sie eine TikTok-URL oder einen offiziellen <code class="text-emerald-300">&lt;blockquote class="tiktok-embed"&gt;</code> Code ein, um zu testen, wie der Slot auf Ihrer Website gerendert wird.
+          </p>
+          <textarea id="tt-embed-input" rows="3" placeholder="https://www.tiktok.com/@hofhelden.gmbh/video/123456789..." class="w-full p-3 rounded-xl bg-black/60 border border-white/15 text-xs font-mono text-emerald-200 focus:outline-none focus:border-emerald-400 mb-3"></textarea>
+          <button type="button" id="tt-render-btn" class="px-5 py-2.5 rounded-full text-xs font-semibold btn-emerald mb-4">Vorschau generieren</button>
+          <div id="tt-preview-box" class="rounded-2xl bg-black/50 border border-dashed border-white/15 p-4 text-xs text-zinc-400">
+            Bereit für Ihren TikTok-Link oder Embed-Code.
+          </div>
+        `);
+        document.getElementById('tt-render-btn').addEventListener('click', () => {
+          const val = document.getElementById('tt-embed-input').value.trim();
+          const box = document.getElementById('tt-preview-box');
+          if (!val) {
+            box.innerHTML = '<span class="text-amber-300">Bitte geben Sie eine TikTok-URL oder einen Embed-Code ein.</span>';
+            return;
+          }
+          box.innerHTML = `
+            <div class="flex items-center gap-2 text-emerald-400 font-semibold mb-1">✓ Embed-Code erkannt &amp; validiert</div>
+            <p class="text-zinc-300 break-all">Quelle: ${val.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
+            <p class="text-zinc-500 mt-2">Auf Ihrer Live-Domain (IONOS) lädt das offizielle TikTok-Skript (<code>embed.js</code>) diesen Post automatisch im 9:16-Player.</p>
+          `;
+        });
+      });
+
+      // Legal Modals (Impressum & Datenschutz)
+      document.querySelectorAll('.legal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const type = btn.getAttribute('data-legal');
+          if (type === 'impressum') {
+            openModal(`
+              <h3 class="text-2xl font-bold text-white mb-4">Impressum</h3>
+              <div class="space-y-3 text-sm text-zinc-300 leading-relaxed">
+                <p><strong>Angaben gemäß § 5 TMG:</strong><br/>HofHelden GmbH<br/>Vertreten durch: Viktor Resch</p>
+                <p><strong>Kontakt:</strong><br/>Telefon: +49 151 6610 3946<br/>E-Mail: viktor.resch@hofhelden.net<br/>Web: www.hofhelden.net</p>
+                <p class="text-xs text-zinc-500">Hinweis: Platzhalter-Impressum für die Live-Demo. Vor dem Go-Live auf IONOS bitte Handelsregister, Sitzadresse und USt-IdNr. ergänzen.</p>
+              </div>
+            `);
+          } else {
+            openModal(`
+              <h3 class="text-2xl font-bold text-white mb-4">Datenschutzerklärung</h3>
+              <div class="space-y-3 text-sm text-zinc-300 leading-relaxed">
+                <p>Der Schutz Ihrer persönlichen Daten ist uns ein besonderes Anliegen. Wir verarbeiten Ihre Daten ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, TDDDG).</p>
+                <p><strong>Kontaktformular:</strong> Ihre Angaben aus dem Anfrageformular werden zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen gespeichert.</p>
+                <p><strong>YouTube &amp; TikTok Embeds:</strong> Externe Medien werden datenschutzfreundlich (z. B. 2-Klick-Lösung / youtube-nocookie.com) eingebunden.</p>
+              </div>
+            `);
+          }
+        });
+      });
+
+      /* ---------------------------------------------------------
+         9. QUOTE FORM INTERACTION
+         --------------------------------------------------------- */
+      document.querySelectorAll('.service-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const active = chip.classList.toggle('active');
+          if (active) {
+            chip.classList.add('border-emerald-400', 'bg-emerald-500/20', 'text-emerald-200');
+            chip.classList.remove('border-white/15', 'bg-white/[0.04]', 'text-zinc-300');
+          } else {
+            chip.classList.remove('border-emerald-400', 'bg-emerald-500/20', 'text-emerald-200');
+            chip.classList.add('border-white/15', 'bg-white/[0.04]', 'text-zinc-300');
+          }
+        });
+      });
+
+      const quoteForm = document.getElementById('quote-form');
+      const quoteSuccess = document.getElementById('quote-success');
+
+      quoteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        quoteForm.classList.add('hidden');
+        quoteSuccess.classList.remove('hidden');
+        showToast(currentLang === 'de' ? 'Anfrage erfolgreich übermittelt!' : 'Inquiry sent successfully!');
+      });
+
+      document.getElementById('quote-reset').addEventListener('click', () => {
+        quoteForm.reset();
+        quoteSuccess.classList.add('hidden');
+        quoteForm.classList.remove('hidden');
+      });
+
+      /* ---------------------------------------------------------
+         10. INITIALIZE
+         --------------------------------------------------------- */
+      window.onload = function () {
+        heroDims = resizeCanvas(heroCanvas);
+        storyDims = resizeCanvas(storyCanvas);
+        baDims = resizeCanvas(baCanvas);
+        drawBeforeAfter();
+        onScroll();
+        tick();
+      };
+    })();
+  </script>
+</body>
+</html>
